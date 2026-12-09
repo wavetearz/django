@@ -1,5 +1,5 @@
 from django.contrib import admin
-from django.urls import path
+from django.urls import include, path
 from . import views
 
 urlpatterns = [
@@ -9,4 +9,5 @@ urlpatterns = [
     path('about/', views.about_view, name='about'),
     path('about-me/', views.about_view, name='about_me'),
     path('sequences/', views.sequences_view, name='sequences'),
+    path('news/', include('news.urls')),
 ]

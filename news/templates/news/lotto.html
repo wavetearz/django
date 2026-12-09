@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Lotto</h1>
+    <p>Łączna liczba losowań: {{ total_draws }}</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Liczba</th>
+                <th>Liczba wystąpień</th>
+                <th>Udział</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in number_statistics %}
+                <tr>
+                    <td>{{ item.number }}</td>
+                    <td>{{ item.count }}</td>
+                    <td>{{ item.percentage|floatformat:2 }}%</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
