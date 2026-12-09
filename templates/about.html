@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>About</h1>
+    <ul>
+    {% for el in mytech %}
+        <li><a href="{{ el.url }}">{{ el.name }}</a>: {{ el.level|capfirst }}</li>
+    {% endfor %}
+    </ul>
+    <p>Lucky number: {{ lucky_number }}</p>
+    <p>Unlucky number: {{ unlucky_number }}</p>
+    {% if lucky_number == unlucky_number %}
+        <p>Don’t worry, be happy!</p>
+    {% endif %}
+{% endblock %}

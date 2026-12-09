@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+    <h1>Sequences</h1>
+    <p>Number of sequences: {{ sequences|length }}</p>
+    <table>
+        <table>
+            <tr>
+                <th>Sequence ID</th>
+                <th>Sequence</th>
+                <th>Length</th>
+                <th>GC Content</th>
+            </tr>
+            {% for seq in sequences %}
+            <tr>
+                <td>{{ seq.name }}</td>
+                <td>{{ seq.sequence }}</td>
+                <td>{{ seq.length }}</td>
+                {% if seq.gc_content > 60 %}
+                    <td>{{ seq.gc_content|floatformat:1 }} <- High GC</td>
+                {% else %}
+                    <td>{{ seq.gc_content|floatformat:1 }}</td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+    </table>
+{% endblock %}
