@@ -1,24 +1,32 @@
 {% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'news/style.css' %}">
+{% endblock %}
 
 {% block content %}
-    <h1>Lotto</h1>
-    <p>Łączna liczba losowań: {{ total_draws }}</p>
-    <table>
-        <thead>
-            <tr>
-                <th>Liczba</th>
-                <th>Liczba wystąpień</th>
-                <th>Udział</th>
-            </tr>
-        </thead>
-        <tbody>
-            {% for item in number_statistics %}
+    <div class="lotto-page">
+        <h1>Lotto</h1>
+        <p>Łączna liczba losowań: {{ total_draws }}</p>
+        <p>Czas od najnowszego losowania: {{ latest_draw_date|timesince }}</p>
+        <table>
+            <thead>
                 <tr>
-                    <td>{{ item.number }}</td>
-                    <td>{{ item.count }}</td>
-                    <td>{{ item.percentage|floatformat:2 }}%</td>
+                    <th>Liczba</th>
+                    <th>Liczba wystąpień</th>
+                    <th>Udział</th>
                 </tr>
-            {% endfor %}
-        </tbody>
-    </table>
+            </thead>
+            <tbody>
+                {% for item in number_statistics %}
+                    <tr>
+                        <td>{{ item.number }}</td>
+                        <td>{{ item.count }}</td>
+                        <td>{{ item.percentage|floatformat:2 }}%</td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
 {% endblock %}
