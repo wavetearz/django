@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block extra_head %}
+    <link rel="stylesheet" href="{% static 'weather/style.css' %}">
+{% endblock %}
+
+{% block content %}
+    <h1>Pogoda</h1>
+    <section class="weather-box" aria-label="Pogoda dla {{ weather.city|capfirst }}">
+        <h2>Pogoda: {{ weather.city|capfirst }}</h2>
+            {% if weather.error %}
+                <p role="status">{{ weather.error }}</p>
+            {% else %}
+            <dl>
+                <div>
+                    <dt>Temperatura</dt>
+                    <dd>{{ weather.temperature }}°C</dd>
+                </div>
+                <div>
+                    <dt>Ciśnienie</dt>
+                    <dd>{{ weather.pressure }}hPa</dd>
+                </div>
+                <div>
+                    <dt>Obserwacja</dt>
+                    <dd>
+                        {{ weather.observation_date|date:"d.m.Y" }}
+                        {% if weather.observation_time %}{{ weather.observation_time }}{% endif %}
+                    </dd>
+                </div>
+            </dl>
+        {% endif %}
+    </section>
+    <a href="{% url 'weather:city' 'rovaniemi' %}">Pokaż pogodę dla Rovaniemi</a>
+    <a href="{% url 'weather:city' 'longyearbyen' %}">Pokaż pogodę dla Longyearbyen</a>
+    <a href="{% url 'weather:city' 'tromso' %}">Pokaż pogodę dla Tromso</a>
+{% endblock %}
+
